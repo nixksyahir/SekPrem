@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk geng</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#07080d;overflow:hidden}
+body{color:#fff;font-family:monospace;text-align:center}
+#s{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:0 12px;box-sizing:border-box}
+h1{font-size:clamp(1.8rem,9vw,3.5rem);margin:0}
+button{font:bold 1.3rem monospace;padding:16px 30px;border:0;border-radius:40px;background:#ff2e63;color:#fff}
+img{width:min(68vw,40vh);aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid #ffd43b;animation:masuk .5s cubic-bezier(.2,2,.5,1)}
+.cop{font:bold clamp(1.4rem,7vw,2.6rem) monospace;color:#ff3b3b;border:5px solid;padding:6px 14px;transform:rotate(-8deg);animation:masuk .4s .6s both}
+.hack{color:#3dff7a;font-size:.85rem;line-height:1.5;white-space:pre-wrap;text-align:left;width:100%}
+.bar{width:80%;height:14px;border:2px solid #3dff7a}.bar i{display:block;height:100%;background:#3dff7a;animation:isi 3.5s linear forwards}
+canvas{width:min(96vw,62vh);aspect-ratio:1;animation:naik 2s ease-out}
+.raja{font-size:5rem;animation:turun 1s cubic-bezier(.2,1.6,.5,1)}
+.hujan{position:fixed;top:-60px;font-size:2rem;pointer-events:none;animation:jatuh 3s linear forwards}
+.gegar{animation:gegar .4s}
+@keyframes masuk{from{transform:scale(3);opacity:0}}
+@keyframes isi{from{width:0}to{width:100%}}
+@keyframes naik{from{transform:translateY(100vh)}}
+@keyframes turun{from{transform:translateY(-60vh)}}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes gegar{20%,60%{transform:translate(-10px,6px)}40%,80%{transform:translate(10px,-6px)}}
+</style>
+</head>
+<body>
+<div id="s"><h1>Ada rahsia untuk geng 🤫</h1><button id="mula">Tekan kalau berani</button></div>
+<script>
+// ===== UBAH DI SINI SAHAJA =====
+const KAWAN = [            // gambar, nama, gelaran
+  ["L1.jpeg", "Kawan 1", "RAJA HUTANG"],
+  ["L2.jpeg", "Kawan 2", "KAKI TIDUR"],
+  ["L3.jpg",  "Kawan 3", "RAJA LAMBAT"]
+];
+const SAYA = "L4.jpeg";
+const AYAT = "FUCK YOU GUYS";
+// ===============================
+
+const s=document.getElementById('s');
+const tunggu=ms=>new Promise(r=>setTimeout(r,ms));
+let audio;
+function bunyi(f,lama=.25,jenis='square',akhir=f){
+  if(!audio)return;
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+  o.type=jenis;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(akhir,t+lama);
+  g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+lama);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+lama);
+}
+const dum=()=>bunyi(130,.5,'sine',35);
+function gegar(){s.classList.remove('gegar');void s.offsetWidth;s.classList.add('gegar');}
+function letak(tag,text,kelas){
+  const e=document.createElement(tag);e.textContent=text||'';if(kelas)e.className=kelas;s.appendChild(e);return e;
+}
+
+function jari(){
+  const c=letak('canvas'),g=c.getContext('2d');c.width=c.height=800;
+  const off=document.createElement('canvas');off.width=off.height=56;
+  const o=off.getContext('2d');o.scale(56/400,56/400);
+  const box=(x,y,w,h,r,col)=>{o.fillStyle=col;o.beginPath();o.moveTo(x+r,y);
+    o.arcTo(x+w,y,x+w,y+h,r);o.arcTo(x+w,y+h,x,y+h,r);o.arcTo(x,y+h,x,y,r);o.arcTo(x,y,x+w,y,r);o.fill();};
+  box(150,300,110,100,10,'#c98a62');box(108,215,190,120,40,'#f0b48a');
+  box(112,185,45,90,22,'#d99a70');box(155,175,45,100,22,'#e8a97e');box(248,185,48,90,23,'#d99a70');
+  box(200,35,50,230,25,'#ffc9a0');box(207,45,36,42,16,'#fff0e0');
+  o.translate(120,300);o.rotate(-.45);box(0,-20,135,44,22,'#c98a62');
+  const px=o.getImageData(0,0,56,56).data,cell=800/56;
+  g.font=`bold ${cell*1.35}px monospace`;g.textAlign='center';g.textBaseline='middle';
+  for(let y=0;y<56;y++)for(let x=0;x<56;x++){
+    const k=(y*56+x)*4;if(px[k+3]<100)continue;
+    g.fillStyle=`rgb(${px[k]},${px[k+1]},${px[k+2]})`;
+    g.fillText('#%&8B@$'[(x*7+y*3)%7],(x+.5)*cell,(y+.5)*cell);
+  }
+}
+
+async function tayang(){
+  try{audio=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+  // 1. "hacking"
+  s.textContent='';const log=letak('div','','hack');
+  const bar=letak('div','','bar');bar.appendChild(document.createElement('i'));
+  for(const baris of ['> Mengimbas geng...','> 3 suspek dijumpai','> Semak rekod hutang... BANYAK',
+      '> Semak rekod lambat... TERUK','> Akses dibenarkan ✔']){
+    log.textContent+=baris+'\n';bunyi(900,.08);await tunggu(700);
+  }
+  // 2. kiraan
+  for(const n of ['3','2','1']){s.textContent='';letak('h1',n).style.fontSize='9rem';dum();gegar();await tunggu(900);}
+  // 3. kawan
+  for(const [gambar,nama,gelaran] of KAWAN){
+    s.textContent='';letak('h1','WANTED');letak('img').src=gambar;letak('h1',nama);letak('div',gelaran,'cop');
+    dum();await tunggu(600);dum();gegar();await tunggu(2000);
+  }
+  // 4. kemuncak
+  s.textContent='';jari();bunyi(80,2,'sawtooth',500);await tunggu(2000);
+  const h=letak('h1');
+  for(const huruf of AYAT){h.textContent+=huruf;bunyi(500,.06);await tunggu(120);}
+  dum();gegar();
+  for(let i=0;i<40;i++){
+    const e=document.createElement('span');e.className='hujan';e.textContent=['💩','🤡','😂'][i%3];
+    e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*2+'s';
+    document.body.appendChild(e);setTimeout(()=>e.remove(),5500);
+  }
+  await tunggu(5000);
+  // 5. penutup
+  s.textContent='';letak('div','👑','raja');letak('img').src=SAYA;letak('h1','SYAHIR MENANG').style.color='#ffd43b';
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>bunyi(f,.4,'triangle'),i*180));
+  await tunggu(1500);
+  letak('button','Tengok lagi').onclick=tayang;
+}
+document.getElementById('mula').onclick=tayang;
+</script>
+</body>
+</html>
