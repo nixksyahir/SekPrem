@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Untuk geng</title>
+<title>Air Ado</title>
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:#07080d;overflow:hidden}
@@ -28,13 +28,13 @@ canvas{width:min(96vw,62vh);aspect-ratio:1;animation:naik 2s ease-out}
 </style>
 </head>
 <body>
-<div id="s"><h1>Ada rahsia untuk geng 🤫</h1><button id="mula">Tekan kalau berani</button></div>
+<div id="s"><h1>Air ada ni ejah tekan 🤫</h1><button id="mula">Tekan kalau Nak air</button></div>
 <script>
 // ===== UBAH DI SINI SAHAJA =====
 const KAWAN = [            // gambar, nama, gelaran
-  ["L1.jpeg", "Kawan 1", "RAJA HUTANG"],
-  ["L2.jpeg", "Kawan 2", "KAKI TIDUR"],
-  ["L3.jpg",  "Kawan 3", "RAJA LAMBAT"]
+  ["L1.jpeg", "Kawan 1", "KAKI TIDUR"],
+  ["L2.jpeg", "Kawan 2", "KAKI PREM"],
+  ["L3.jpg",  "Kawan 3", "KAKI SIDAI"]
 ];
 const SAYA = "L4.jpeg";
 const AYAT = "FUCK YOU GUYS";
@@ -80,8 +80,8 @@ async function tayang(){
   // 1. "hacking"
   s.textContent='';const log=letak('div','','hack');
   const bar=letak('div','','bar');bar.appendChild(document.createElement('i'));
-  for(const baris of ['> Mengimbas geng...','> 3 suspek dijumpai','> Semak rekod hutang... BANYAK',
-      '> Semak rekod lambat... TERUK','> Akses dibenarkan ✔']){
+  for(const baris of ['> Mengimbas Sek Prem...','> 3 suspek dijumpai','> Semak rekod Prem... KUAT MINUM',
+      '> Semak Rekod Pernah Prem... TERUK','> Akses dibenarkan ✔']){
     log.textContent+=baris+'\n';bunyi(900,.08);await tunggu(700);
   }
   // 2. kiraan
@@ -103,7 +103,7 @@ async function tayang(){
   }
   await tunggu(5000);
   // 5. penutup
-  s.textContent='';letak('div','👑','raja');letak('img').src=SAYA;letak('h1','SYAHIR MENANG').style.color='#ffd43b';
+  s.textContent='';letak('div','👑','raja');letak('img').src=SAYA;letak('h1','KING SYAHIR').style.color='#ffd43b';
   [523,659,784,1047].forEach((f,i)=>setTimeout(()=>bunyi(f,.4,'triangle'),i*180));
   await tunggu(1500);
   letak('button','Tengok lagi').onclick=tayang;
